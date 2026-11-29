@@ -18,6 +18,8 @@ Verdant is a custom Zsh theme for [Oh My Zsh](https://ohmyz.sh/), designed to gi
 - ↳ **Compact history**: once a command is sent, its big two-line header shrinks to a single `↳ 🍃 command` line, so your terminal stays clean
 - 🌱 **A blank line above the current prompt** to separate it from the previous output; it disappears as soon as the command is sent
 - 📁 **`ls` with icons**: every file and folder gets an icon matching its type (C, headers, Python, Makefile, images, archives, `.git`, `goinfre`…), in plain `ls`, `ls -a`, `ls -l`, `ls -la`, `ls -lah`
+- 🐍 **Active Python environment** shown after the Git branch, e.g. `( .venv)` (virtualenv, venv, conda)
+- 🧩 **Comes with [JustTab](https://github.com/HorusExE69/JustTab)**: hold Tab on an empty line to peek at the current folder
 - 🌳 **`tree` with icons**: the same icons in `tree`, `tree -a`, `tree -L 2`… (needs `tree` installed)
 
 ## 📸 Preview
@@ -36,52 +38,74 @@ VERDANT_ARROW="❯"               # change the arrow used for old commands
 VERDANT_TRANSIENT_PROMPT=false  # keep the full header on every old command
 VERDANT_LS_ICONS=false          # keep the normal ls and tree
 VERDANT_NEWLINE=false           # no blank line above the current prompt
+VERDANT_VENV=false              # hide the active Python environment
 ```
 
 > `ls` options other than `-a`, `-A`, `-l`, `-h` and `-1` (for example `-t`, `-R`, `-S`) fall back to the normal `ls`. When the output is piped (`ls | grep …`, `tree | less`), the normal `ls` / `tree` is used too, so scripts are never affected.
 
 ## 🚀 Installation
 
-
-### 0. Requirements
-
-Before installing Verdant, make sure you have **Zsh** and **Oh My Zsh** installed on your system. If you haven't installed Oh My Zsh yet, you can install it using the official installation command:
+### Quick install (recommended)
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+git clone --recursive https://github.com/HorusExE69/verdant-theme.git
+cd verdant-theme
+./install.sh
+exec zsh
 ```
 
-Once Oh My Zsh is installed, you can proceed with the Verdant theme installation.
+The installer:
 
-### 1. Clone the repository
+- checks that **Zsh** is there and installs **Oh My Zsh** if needed (it asks first)
+- copies the theme to `~/.oh-my-zsh/custom/themes/verdant.zsh-theme`
+- installs the **[JustTab](https://github.com/HorusExE69/JustTab)** plugin (bundled in `plugins/justtab`)
+- sets `ZSH_THEME="verdant"` and adds `justtab` to your `plugins=(…)` in `~/.zshrc` (a backup is saved next to it first)
+- offers to install a Nerd Font without `sudo`
+
+Options: `--no-justtab` (theme only), `--no-zshrc` (don't touch `~/.zshrc`), `--font` (install the Nerd Font without asking), `-y` (yes to everything). Run `./install.sh` again any time to update.
+
+### 🧩 JustTab, included
+
+**[JustTab](https://github.com/HorusExE69/JustTab)** is a companion plugin: on an empty line, **hold Tab** to see the current folder in a panel under your prompt, with Verdant's colors and icons; release Tab and it's gone. It lives in its own repository and is linked here as a git submodule in `plugins/justtab`. To get its latest version inside this repo:
 
 ```bash
-git clone git@github.com:HorusExE69/verdant-theme.git
+git submodule update --remote plugins/justtab
 ```
 
-### 2. Copy the theme into Oh My Zsh
+### Manual install
 
-```bash
-mkdir -p ~/.oh-my-zsh/custom/themes
-cp verdant-theme/verdant3.0.zsh-theme ~/.oh-my-zsh/custom/themes/verdant.zsh-theme
-```
+<details>
+<summary>Prefer doing it by hand? Click here.</summary>
 
-### 3. Enable Verdant
+1. Install [Oh My Zsh](https://ohmyz.sh/) if you don't have it:
 
-Open your `~/.zshrc` file and add:
+   ```bash
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+   ```
 
-```bash
-ZSH_THEME="verdant"
-```
+2. Copy the theme:
 
-### 4. Reload your shell
+   ```bash
+   mkdir -p ~/.oh-my-zsh/custom/themes
+   cp verdant-theme/verdant3.1.zsh-theme ~/.oh-my-zsh/custom/themes/verdant.zsh-theme
+   ```
 
-```bash
-source ~/.zshrc
-```
+3. (Optional) Install JustTab:
 
-That's it! Verdant is ready to use. 🌱
+   ```bash
+   git clone https://github.com/HorusExE69/JustTab.git ~/.oh-my-zsh/custom/plugins/justtab
+   ```
 
+4. In `~/.zshrc`, set:
+
+   ```bash
+   ZSH_THEME="verdant"
+   plugins=(git justtab)
+   ```
+
+5. Reload your shell: `exec zsh`
+
+</details>
 
 ### 5. Terminal Customization
 

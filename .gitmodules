@@ -1,0 +1,3 @@
+[submodule "plugins/justtab"]
+	path = plugins/justtab
+	url = https://github.com/HorusExE69/JustTab.git
